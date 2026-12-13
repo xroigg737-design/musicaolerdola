@@ -62,10 +62,10 @@ $html = aamo_plantilla_correu('Nou missatge des del web', '
 
 $text = "Nom: $nom\nCorreu: $email\n\nMissatge:\n$missatge\n";
 
-if (aamo_envia_correu("Nou missatge del web - $nom", $html, $text, [$email, $nom])) {
-    aamo_json(['success' => true, 'message' => 'Missatge enviat correctament']);
-}
+$correu_enviat = aamo_envia_correu("Nou missatge del web - $nom", $html, $text, [$email, $nom]);
 
-// El missatge està desat, però no s'ha pogut notificar.
-aamo_error('No s\'ha pogut enviar el missatge. Escriu-nos directament a '
-    . aamo_config()['desti_avisos'], 500);
+aamo_json([
+    'success' => true,
+    'message' => 'Missatge enviat correctament. Gràcies!',
+    'avis'    => $correu_enviat,
+]);

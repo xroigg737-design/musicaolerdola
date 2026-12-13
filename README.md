@@ -4,7 +4,7 @@ Web de l'**Associació Amics de la Música d'Olèrdola** i enquesta de participa
 
 - **Producció:** https://musicaolerdola.cat
 - **Servidor:** AWS EC2 `ubuntu@13.63.16.49` (`i-xr.duckdns.org`), nginx + PHP 8.3-FPM
-- **Versió actual:** v1.2.0
+- **Versió actual:** v1.2.1
 
 ---
 
