@@ -5,11 +5,14 @@
   --gold: #c8a84e;
   --gold-light: #e8d48b;
   --green-vine: #4a7c3f;
-  --cream: #faf8f4;
+  --cream: #faf5ee;
   --warm-white: #fffef9;
-  --text-dark: #2a1a2a;
-  --text-muted: #6b5a6b;
-  --border-light: rgba(106, 45, 107, 0.1);
+  --peach: #f5c9a6;
+  --peach-light: #fbe3d0;
+  --text-dark: #1a0e1a;
+  --text-body: #2e1a2e;
+  --text-muted: #4a3a4a;
+  --border-light: rgba(106, 45, 107, 0.12);
 }
 
 *,
@@ -22,14 +25,14 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 body {
   font-family: 'Cormorant Garamond', 'Georgia', serif;
-  color: var(--text-dark);
+  color: var(--text-body);
   background: var(--warm-white);
-  line-height: 1.7;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
@@ -83,19 +86,20 @@ h1, h2, h3, h4 {
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
   color: var(--purple-dark);
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
 }
 
 h3 {
-  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
-  color: var(--purple);
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  color: var(--purple-dark);
 }
 
 p {
-  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-  color: var(--text-muted);
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  color: var(--text-body);
 }
 
 /* ── Navigation ── */
@@ -434,13 +438,13 @@ p {
 /* ── Sections Common ── */
 
 section {
-  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(3rem, 5vw, 5rem) clamp(1.5rem, 5vw, 4rem);
 }
 
 .section-header {
   text-align: center;
-  max-width: 700px;
-  margin: 0 auto 4rem;
+  max-width: 750px;
+  margin: 0 auto 2.5rem;
 }
 
 .section-header .ornament {
@@ -448,40 +452,42 @@ section {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   color: var(--gold);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 
 .section-header .ornament::before,
 .section-header .ornament::after {
   content: '';
   width: 60px;
-  height: 1px;
+  height: 2px;
   background: var(--gold);
 }
 
 .section-header p {
-  margin-top: 1rem;
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.2rem);
 }
 
 /* ── About / Associació ── */
 
 .about {
-  background: var(--cream);
+  background: var(--peach-light);
 }
 
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 2.5rem;
   max-width: 1100px;
   margin: 0 auto;
   align-items: center;
 }
 
 .about-text p {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .about-text p:first-of-type::first-letter {
@@ -522,8 +528,8 @@ section {
 .about-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  margin-top: 3rem;
+  gap: 1.5rem;
+  margin-top: 2rem;
   max-width: 1100px;
   margin-left: auto;
   margin-right: auto;
@@ -531,9 +537,9 @@ section {
 
 .stat {
   text-align: center;
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 12px;
-  background: var(--warm-white);
+  background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--border-light);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -551,9 +557,10 @@ section {
 }
 
 .stat-label {
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  font-size: 1rem;
+  color: var(--text-body);
   margin-top: 0.3rem;
+  font-weight: 600;
 }
 
 /* ── Activities ── */
@@ -565,14 +572,14 @@ section {
 .activities-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 1.5rem;
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .activity-card {
   position: relative;
-  padding: 2.5rem 2rem;
+  padding: 2rem 1.8rem;
   border-radius: 12px;
   background: var(--cream);
   border: 1px solid var(--border-light);
@@ -602,16 +609,17 @@ section {
 }
 
 .activity-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1.2rem;
-}
-
-.activity-card h3 {
+  font-size: 2.2rem;
   margin-bottom: 0.8rem;
 }
 
+.activity-card h3 {
+  margin-bottom: 0.5rem;
+}
+
 .activity-card p {
-  font-size: 1rem;
+  font-size: 1.05rem;
+  color: var(--text-body);
 }
 
 /* ── Olèrdola section ── */
@@ -655,22 +663,22 @@ section {
 }
 
 .olerdola-text {
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.9;
-  margin-bottom: 2rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
 }
 
 .olerdola-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  gap: 1.5rem;
+  margin-top: 2rem;
 }
 
 .olerdola-feature {
   text-align: center;
-  padding: 1.5rem;
+  padding: 1.2rem;
 }
 
 .olerdola-feature-icon {
@@ -681,20 +689,20 @@ section {
 .olerdola-feature h3 {
   color: var(--gold-light);
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .olerdola-feature p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
 }
 
 /* ── Quote / Cita ── */
 
 .quote-section {
-  background: var(--cream);
+  background: var(--peach);
   text-align: center;
-  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
 }
 
 .quote-content {
@@ -710,18 +718,18 @@ section {
 }
 
 .quote-text {
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
   font-style: italic;
-  color: var(--purple-dark);
+  color: var(--text-dark);
   margin: 1rem 0;
-  font-weight: 300;
-  line-height: 1.6;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .quote-author {
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   letter-spacing: 0.05em;
 }
 
@@ -740,8 +748,8 @@ section {
 .join-benefits {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin: 3rem 0;
+  gap: 1.2rem;
+  margin: 2rem 0;
   text-align: left;
 }
 
@@ -822,13 +830,14 @@ section {
 }
 
 .join-benefit h4 {
-  font-size: 1.05rem;
-  color: var(--purple);
+  font-size: 1.1rem;
+  color: var(--purple-dark);
   margin-bottom: 0.3rem;
 }
 
 .join-benefit p {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text-body);
 }
 
 .btn-join {
@@ -863,7 +872,7 @@ section {
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 2.5rem;
   max-width: 1000px;
   margin: 0 auto;
 }
@@ -894,13 +903,14 @@ section {
 }
 
 .contact-item h4 {
-  font-size: 1rem;
-  color: var(--purple);
+  font-size: 1.05rem;
+  color: var(--purple-dark);
   margin-bottom: 0.3rem;
 }
 
 .contact-item p {
-  font-size: 0.95rem;
+  font-size: 1rem;
+  color: var(--text-body);
 }
 
 .contact-item a {
