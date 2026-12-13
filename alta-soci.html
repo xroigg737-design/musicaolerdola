@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fes-te soci — Amics de la Música d'Olèrdola</title>
+  <meta name="description" content="Fes-te soci de l'Associació Amics de la Música d'Olèrdola i forma part de la família musical del Penedès.">
+  <meta name="theme-color" content="#4a1942">
+  <meta property="og:title" content="Fes-te soci — Amics de la Música d'Olèrdola">
+  <meta property="og:description" content="Forma part de la família musical d'Olèrdola. Inscriu-te en 1 minut.">
+  <meta property="og:image" content="assets/img/logo-transparent.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://musicaolerdola.cat/alta-soci">
+  <link rel="icon" type="image/png" href="assets/img/logo-fons-transparent.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/enquesta.css">
+</head>
+<body>
+
+  <header class="enq-nav">
+    <a href="index.html" aria-label="Tornar al web">
+      <img src="assets/img/logo-circle.png" alt="Amics de la Música d'Olèrdola">
+    </a>
+    <div class="enq-nav-titol">
+      Fes-te soci
+      <small>Amics de la Música d'Olèrdola</small>
+    </div>
+  </header>
+
+  <main>
+    <div class="avis avis-error oculta" id="avis-error" role="alert"></div>
+
+    <!-- ── Formulari ── -->
+    <section class="pantalla activa" id="pantalla-formulari">
+      <div class="pas-cap" style="text-align:center;padding-top:12px">
+        <div style="font-size:2.4rem;color:var(--gold);margin-bottom:6px">&#9829;</div>
+        <h1 style="font-size:clamp(1.8rem,5vw,2.4rem);margin:0 0 8px;color:var(--purple-dark);font-weight:700">
+          Forma part de la família musical
+        </h1>
+        <p style="color:var(--text-muted);max-width:480px;margin:0 auto">
+          Inscriu-te com a soci o sòcia de l'Associació Amics de la Música d'Olèrdola.
+          Només ens calen les teves dades de contacte — és un minut.
+        </p>
+      </div>
+
+      <form id="formulari-alta" novalidate>
+        <!-- Camp trampa per a robots -->
+        <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+          <label for="web">No omplis aquest camp</label>
+          <input type="text" id="web" name="web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="pregunta" style="margin-top:28px">
+          <div class="pregunta-cap">
+            <span class="pregunta-icona" aria-hidden="true">&#9993;&#65039;</span>
+            <div>
+              <h3>Les teves dades</h3>
+              <p class="ajuda">Necessitem almenys el nom i un telèfon o correu</p>
+            </div>
+          </div>
+
+          <div class="camp-grup">
+            <label class="camp" for="nom">Nom i cognoms *</label>
+            <input type="text" id="nom" name="nom" maxlength="120" autocomplete="name"
+                   placeholder="El teu nom complet" required>
+          </div>
+          <div class="camp-grup">
+            <label class="camp" for="telefon">Telèfon mòbil</label>
+            <input type="tel" id="telefon" name="telefon" maxlength="40" autocomplete="tel"
+                   placeholder="600 00 00 00">
+          </div>
+          <div class="camp-grup">
+            <label class="camp" for="email">Correu electrònic</label>
+            <input type="email" id="email" name="email" maxlength="180" autocomplete="email"
+                   placeholder="nom@exemple.cat">
+          </div>
+          <div class="camp-grup">
+            <label class="camp" for="adreca">Adreça postal <span style="text-transform:none;letter-spacing:0;font-size:.95em">(opcional)</span></label>
+            <input type="text" id="adreca" name="adreca" maxlength="250" autocomplete="street-address"
+                   placeholder="Carrer, número, codi postal, població">
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <div class="pregunta-cap">
+            <span class="pregunta-icona" aria-hidden="true">&#128172;</span>
+            <div>
+              <h3>Com ens has conegut?</h3>
+              <p class="ajuda">Opcional — ens ajuda a saber d'on veniu</p>
+            </div>
+          </div>
+          <div class="opcions" id="opcions-origen">
+            <label class="opcio unica" for="or_0">
+              <input type="radio" id="or_0" name="origen" value="Escola de piano">
+              <span class="marca"></span>
+              <span class="etiqueta">Escola de piano</span>
+            </label>
+            <label class="opcio unica" for="or_1">
+              <input type="radio" id="or_1" name="origen" value="Coneguts / boca-orella">
+              <span class="marca"></span>
+              <span class="etiqueta">Coneguts / boca-orella</span>
+            </label>
+            <label class="opcio unica" for="or_2">
+              <input type="radio" id="or_2" name="origen" value="Xarxes socials">
+              <span class="marca"></span>
+              <span class="etiqueta">Xarxes socials</span>
+            </label>
+            <label class="opcio unica" for="or_3">
+              <input type="radio" id="or_3" name="origen" value="Cartell / QR">
+              <span class="marca"></span>
+              <span class="etiqueta">Cartell / QR</span>
+            </label>
+            <label class="opcio unica" for="or_4">
+              <input type="radio" id="or_4" name="origen" value="Web">
+              <span class="marca"></span>
+              <span class="etiqueta">Web</span>
+            </label>
+            <label class="opcio unica" for="or_5">
+              <input type="radio" id="or_5" name="origen" value="Altres">
+              <span class="marca"></span>
+              <span class="etiqueta">Altres</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pregunta">
+          <div class="pregunta-cap">
+            <span class="pregunta-icona" aria-hidden="true">&#9997;&#65039;</span>
+            <div>
+              <h3>Observacions</h3>
+              <p class="ajuda">Opcional — qualsevol cosa que ens vulguis dir</p>
+            </div>
+          </div>
+          <textarea name="observacions" rows="3" maxlength="1000"
+                    placeholder="Tens alguna pregunta o comentari?"></textarea>
+        </div>
+
+        <div class="pregunta" style="border-left:3px solid var(--gold)">
+          <label class="consent" for="consentiment">
+            <input type="checkbox" id="consentiment" name="consentiment" value="1">
+            <span class="marca"></span>
+            <span>Accepto que l'Associació Amics de la Música d'Olèrdola guardi les meves
+              dades per gestionar-ne la condició de soci/a i comunicar-me les activitats.
+              Consulta els detalls a la
+              <a href="privacitat.html" target="_blank" rel="noopener">política de privacitat</a>.</span>
+          </label>
+        </div>
+
+        <div style="margin-top:26px">
+          <button type="submit" class="btn btn-principal btn-gran" id="btn-enviar">
+            Inscriure'm com a soci &#9835;
+          </button>
+        </div>
+
+        <p style="font-size:.85rem;color:var(--text-muted);margin-top:16px;text-align:center">
+          Rebràs confirmació per correu o telèfon quan processem la teva inscripció.
+        </p>
+      </form>
+    </section>
+
+    <!-- ── Confirmació ── -->
+    <section class="pantalla final" id="pantalla-gracies">
+      <div class="final-icona">&#9835;</div>
+      <h2>Benvingut/da a la família!</h2>
+      <p>Hem rebut la teva inscripció. Ens posarem en contacte amb tu aviat
+         per confirmar-la i donar-te la benvinguda.</p>
+      <p><em>Esperem escampar la música arreu del municipi!</em></p>
+      <div class="accions-final">
+        <a href="index.html" class="btn btn-principal">Tornar al web</a>
+        <a href="enquesta.html" class="btn">Contestar l'enquesta</a>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="avis avis-error">
+        Aquest formulari necessita JavaScript. Escriu-nos a
+        <a href="mailto:musicaolerdola@outlook.com">musicaolerdola@outlook.com</a>
+        per fer-te soci/a.
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="enq-peu">
+    <p>
+      Associació Amics de la Música d'Olèrdola &middot;
+      <a href="index.html">Web</a> &middot;
+      <a href="enquesta.html">Enquesta</a> &middot;
+      <a href="privacitat.html">Política de privacitat</a>
+    </p>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const $ = (sel) => document.querySelector(sel);
+    const form = $('#formulari-alta');
+    const avisError = $('#avis-error');
+    let enviant = false;
+
+    function mostraError(msg) {
+      avisError.textContent = msg;
+      avisError.classList.remove('oculta');
+      avisError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function amagaError() { avisError.classList.add('oculta'); }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (enviant) return;
+      amagaError();
+
+      const nom = $('#nom').value.trim();
+      const tel = $('#telefon').value.trim();
+      const email = $('#email').value.trim();
+      const consent = $('#consentiment').checked;
+
+      if (!nom) return mostraError('Cal indicar el nom i els cognoms.');
+      if (!tel && !email) return mostraError("Deixa'ns almenys un telèfon o correu electrònic.");
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+        return mostraError('El correu electrònic no sembla correcte.');
+      if (!consent)
+        return mostraError("Cal acceptar la política de privacitat per inscriure't.");
+
+      const boto = $('#btn-enviar');
+      const textOrig = boto.textContent;
+      enviant = true;
+      boto.disabled = true;
+      boto.textContent = 'Enviant…';
+
+      try {
+        const resp = await fetch('api/alta-soci.php', {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        const dades = await resp.json().catch(() => ({}));
+
+        if (resp.ok && dades.success) {
+          $('#pantalla-formulari').classList.remove('activa');
+          $('#pantalla-gracies').classList.add('activa');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        mostraError(dades.error || "No s'ha pogut enviar la inscripció. Torna-ho a provar.");
+      } catch {
+        mostraError("Sense connexió amb el servidor. Comprova la xarxa i torna-ho a provar.");
+      } finally {
+        enviant = false;
+        boto.disabled = false;
+        boto.textContent = textOrig;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

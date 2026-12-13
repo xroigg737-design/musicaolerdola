@@ -77,7 +77,7 @@ sudo nginx -t 2>&1 | sed 's/^/    /'
 REMOT
 
 echo "▸ Verificant les adreces públiques"
-for ruta in / /enquesta /privacitat /cartell /assets/dades/preguntes.json; do
+for ruta in / /enquesta /alta-soci /privacitat /cartell /assets/dades/preguntes.json; do
   codi=$(curl -s -o /dev/null -w '%{http_code}' "https://musicaolerdola.cat$ruta")
   printf '  %-34s → %s\n' "$ruta" "$codi"
 done

@@ -109,6 +109,9 @@ $preguntes = aamo_preguntes();
 $def       = aamo_definicio_enquesta();
 $total     = count($registres);
 
+$socis       = aamo_llegeix_registres('socis.jsonl');
+$total_socis = count($socis);
+
 // ── Descàrrega CSV ──────────────────────────────────────────────────────────
 if (isset($_GET['csv'])) {
     $nom_fitxer = 'enquesta-aamo-' . date('Y-m-d') . '.csv';
@@ -149,6 +152,31 @@ if (isset($_GET['csv'])) {
         $fila[] = (string) ($r['contacte']['telefon'] ?? '');
         $fila[] = (string) ($r['contacte']['email'] ?? '');
         fputcsv($sortida, $fila, ';');
+    }
+    fclose($sortida);
+    exit;
+}
+
+// ── Descàrrega CSV de socis ────────────────────────────────────────────────
+if (isset($_GET['csv_socis'])) {
+    $nom_fitxer = 'socis-aamo-' . date('Y-m-d') . '.csv';
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="' . $nom_fitxer . '"');
+
+    $sortida = fopen('php://output', 'w');
+    fwrite($sortida, "\xEF\xBB\xBF");
+    fputcsv($sortida, ['Data', 'Nom', 'Telèfon', 'Correu', 'Adreça', 'Com ens ha conegut', 'Observacions'], ';');
+
+    foreach ($socis as $s) {
+        fputcsv($sortida, [
+            $s['data'] ?? '',
+            $s['nom'] ?? '',
+            $s['telefon'] ?? '',
+            $s['email'] ?? '',
+            $s['adreca'] ?? '',
+            $s['origen'] ?? '',
+            $s['observacions'] ?? '',
+        ], ';');
     }
     fclose($sortida);
     exit;
@@ -259,8 +287,10 @@ header('X-Robots-Tag: noindex, nofollow');
   <h1>&#9835; Resultats de l'enquesta</h1>
   <p>Associació Amics de la Música d'Olèrdola</p>
   <div class="accions">
-    <a class="btn btn-or" href="?csv=1">&#11123; Descarrega CSV (Excel)</a>
-    <a class="btn" href="/enquesta" target="_blank" rel="noopener">Veure l'enquesta</a>
+    <a class="btn btn-or" href="?csv=1">&#11123; CSV Enquesta</a>
+    <a class="btn btn-or" href="?csv_socis=1">&#11123; CSV Socis</a>
+    <a class="btn" href="/enquesta" target="_blank" rel="noopener">Enquesta</a>
+    <a class="btn" href="/alta-soci" target="_blank" rel="noopener">Alta soci</a>
     <a class="btn" href="?surt=1">Sortir</a>
   </div>
 </header>
@@ -268,6 +298,7 @@ header('X-Robots-Tag: noindex, nofollow');
 <main>
   <div class="kpis">
     <div class="kpi"><b><?= $total ?></b><span>Respostes</span></div>
+    <div class="kpi"><b><?= $total_socis ?></b><span>Socis inscrits</span></div>
     <div class="kpi"><b><?= count($contactes) ?></b><span>Volen col·laborar</span></div>
     <div class="kpi"><b><?= $e($data_ct($primera)) ?></b><span>Primera resposta</span></div>
     <div class="kpi"><b><?= $e($data_ct($ultima)) ?></b><span>Última resposta</span></div>
@@ -372,6 +403,36 @@ header('X-Robots-Tag: noindex, nofollow');
   </section>
 
 <?php endif; ?>
+
+  <section class="q" style="border-left:4px solid #c8a84e;">
+    <h2><em>&#9829;</em>Socis inscrits (<?= $total_socis ?>)</h2>
+    <?php if ($total_socis === 0): ?>
+      <p style="margin:0;color:#6b5a6b;">Encara no hi ha cap inscripció.
+        Comparteix l'enllaç <strong>musicaolerdola.cat/alta-soci</strong>.</p>
+    <?php else: ?>
+      <div class="taula-scroll">
+      <table>
+        <thead><tr>
+          <th>Data</th><th>Nom</th><th>Telèfon</th><th>Correu</th><th>Adreça</th><th>Origen</th><th>Obs.</th>
+        </tr></thead>
+        <tbody>
+        <?php foreach (array_reverse($socis) as $s): ?>
+          <tr>
+            <td><?= $e($data_ct((string) ($s['data'] ?? ''))) ?></td>
+            <td><strong><?= $e((string) ($s['nom'] ?? '')) ?></strong></td>
+            <td><?= $e((string) ($s['telefon'] ?? '')) ?></td>
+            <td><?php $ms = (string) ($s['email'] ?? ''); ?>
+              <?php if ($ms !== ''): ?><a href="mailto:<?= $e($ms) ?>"><?= $e($ms) ?></a><?php endif; ?></td>
+            <td><?= $e((string) ($s['adreca'] ?? '')) ?></td>
+            <td><?= $e((string) ($s['origen'] ?? '')) ?></td>
+            <td><?= $e((string) ($s['observacions'] ?? '')) ?></td>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+      </div>
+    <?php endif; ?>
+  </section>
 </main>
 
 <footer>

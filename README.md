@@ -4,7 +4,7 @@ Web de l'**Associació Amics de la Música d'Olèrdola** i enquesta de participa
 
 - **Producció:** https://musicaolerdola.cat
 - **Servidor:** AWS EC2 `ubuntu@13.63.16.49` (`i-xr.duckdns.org`), nginx + PHP 8.3-FPM
-- **Versió actual:** v1.1.4
+- **Versió actual:** v1.2.0
 
 ---
 
@@ -43,7 +43,8 @@ seguiment.
 | `/enquesta` | L'enquesta (6 passos) |
 | `/privacitat` | Política de privacitat (RGPD) |
 | `/cartell` | Cartell A4 imprimible amb el QR |
-| `/resultats` | **Panell de resultats** (demana contrasenya) |
+| `/alta-soci` | Formulari d'inscripció de socis (independent de l'enquesta) |
+| `/resultats` | **Panell de resultats** (demana contrasenya) — inclou socis |
 
 ---
 
@@ -378,6 +379,7 @@ O més senzill: entra a `/resultats` i prem **Descarrega CSV**.
 ```
 index.html                      Web principal
 enquesta.html                   L'enquesta (l'esquelet; les preguntes venen del JSON)
+alta-soci.html                  Formulari d'inscripció de socis
 privacitat.html                 Política de privacitat
 cartell.html                    Cartell A4 imprimible amb el QR
 manifest.json                   Metadades per instal·lar-la com a aplicació
@@ -393,7 +395,8 @@ assets/
 api/
   send-mail.php                 Formulari de contacte
   enquesta.php                  Recepció de respostes de l'enquesta
-  admin.php                     Panell de resultats (= /resultats)
+  alta-soci.php                 Recepció d'inscripcions de socis
+  admin.php                     Panell de resultats i socis (= /resultats)
   config.example.php            Plantilla de configuració (sense secrets)
   lib/bootstrap.php             Configuració, sanejat, anti-spam, desat
   lib/mailer.php                Enviament de correu
@@ -421,5 +424,6 @@ Fora del repositori, al servidor:
 /var/www/musicaolerdola-privat/
   config.php                    Credencials SMTP + contrasenya del panell (640, www-data)
   dades/respostes.jsonl         Respostes de l'enquesta
+  dades/socis.jsonl             Inscripcions de socis
   dades/missatges.jsonl         Missatges del formulari de contacte
 ```
